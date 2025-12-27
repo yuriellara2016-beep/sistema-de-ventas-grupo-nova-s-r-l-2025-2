@@ -1,4 +1,3 @@
-// New file: hooks/useProductSearch.ts
 // This hook provides classified product search with debouncing
 // Used by inventory input screens to autocomplete product codes/descriptions
 
@@ -14,7 +13,6 @@ export function useProductSearch(props?: UseProductSearchProps) {
   const [query, setQuery] = useState('');
   const [suggestions, setSuggestions] = useState<ClassifiedProduct[]>([]);
   const [loading, setLoading] = useState(false);
-  const debounceTimer = useState<NodeJS.Timeout | null>(null)[1];
 
   const performSearch = useCallback(async (searchQuery: string) => {
     if (!searchQuery.trim()) {
